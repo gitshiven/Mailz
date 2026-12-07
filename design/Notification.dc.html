@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mailz notification</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0B0B0F}a:hover{color:#0B0B0F}
+a:focus-visible,button:focus-visible{outline:2px solid #60A5FA;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 64px 14px 30px; background: #141416; color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+
+<div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 28px">
+<span style="font-size: 17px; font-weight: 600; color: #E4E4E7">Sunday 6 December</span>
+<span style="font-size: 88px; font-weight: 600; line-height: 1; letter-spacing: -3px; font-variant-numeric: tabular-nums">10:24</span>
+</div>
+
+<article style="background: #F4F4F5; color: #0B0B0F; border-radius: 22px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">
+<span aria-hidden="true" style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; background: #0B0B0F; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; align-items: baseline; gap: 8px">
+<span style="font-size: 15px; font-weight: 600">Interview invite: Northwind Labs</span>
+<span style="margin-left: auto; flex-shrink: 0; font-size: 13px; color: #52525B">now</span>
+</div>
+<span style="font-size: 15px; line-height: 1.35">Technical interview on Tue, 8 Dec at 2:30 PM. Video link found in the invite.</span>
+</div>
+</article>
+
+<nav aria-label="Notification actions" style="background: #F4F4F5; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<a href="Interviews.dc.html" style="min-height: 50px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #0B0B0F; font-size: 16px">Add to calendar<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg></a>
+<a href="Interviews.dc.html" style="min-height: 50px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #DDDDE1; text-decoration: none; color: #0B0B0F; font-size: 16px">Open in Mailz<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</nav>
+
+<div style="align-self: center; margin-top: 6px; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: #232327; color: #A1A1AA; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path><path d="M3 3l18 18"></path></svg>Gmail is muted · 14 new emails</div>
+
+<section aria-label="Pings today" style="margin-top: auto; background: #232327; border-radius: 22px; padding: 4px 16px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; padding: 12px 0 8px; font-size: 13px; font-weight: 600; color: #A1A1AA">
+<span>Today</span>
+<span>Pings</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid #2E2E33">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #22C55E"></span>
+<span style="font-size: 15px; font-weight: 600">Interviews · 1 new</span>
+<span style="margin-left: auto; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums">1</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid #2E2E33">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #A1A1AA"></span>
+<span style="font-size: 15px">Rejections · 3 sorted</span>
+<span style="margin-left: auto; font-size: 17px; font-weight: 700; color: #A1A1AA; font-variant-numeric: tabular-nums">0</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid #2E2E33">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #60A5FA"></span>
+<span style="font-size: 15px">Job alerts · 8 sorted</span>
+<span style="margin-left: auto; font-size: 17px; font-weight: 700; color: #A1A1AA; font-variant-numeric: tabular-nums">0</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid #2E2E33">
+<span aria-hidden="true" style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid #A1A1AA"></span>
+<span style="font-size: 15px; color: #A1A1AA">Everything else · left in Gmail</span>
+<span style="margin-left: auto; font-size: 17px; font-weight: 700; color: #A1A1AA; font-variant-numeric: tabular-nums">0</span>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

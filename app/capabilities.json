@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "servers": [
+      { "server": "Gmail", "tools": ["search_threads", "get_thread"] }
+    ]
+  },
+  "sample": {},
+  "db": {
+    "rules": [
+      { "path": "", "read": "owner", "write": "owner" }
+    ]
+  }
+}

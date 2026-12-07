@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mailz job alerts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0B0B0F}a:hover{color:#0B0B0F}
+button{cursor:pointer;font-family:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.search:focus-within{box-shadow:0 0 0 2px #2563EB}
+.search input::placeholder{color:#6B6B73}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F6F7; color: #0B0B0F; font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<main style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 28px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.9px; line-height: 1.1">Job alerts</h1>
+<p style="margin: 0; font-size: 15px; color: #6B6B73">8 new · 2 duplicates merged</p>
+</div>
+<span style="flex-shrink: 0; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E7E7EA; font-size: 13px; font-weight: 500; color: #3F3F46"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path><path d="M3 3l18 18"></path></svg>Silent</span>
+</header>
+
+<label class="search" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 12px; background: #EBEBEE; color: #6B6B73">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" aria-label="Search jobs" placeholder="Search roles or companies" value="{{q}}" onChange="{{onQuery}}" style="flex: 1; min-width: 0; height: 100%; border: none; outline: none; background: transparent; color: #0B0B0F; font-family: inherit; font-size: 16px">
+</label>
+
+<div role="group" aria-label="Filter by alert" style="display: flex; gap: 8px; overflow-x: auto; margin: -4px -20px 0; padding: 0 20px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="flex-shrink: 0; height: 44px; padding: 0; border: none; background: transparent; display: flex; align-items: center">
+<span style="height: 36px; padding: 0 14px; box-sizing: border-box; border-radius: 999px; background: {{f.bg}}; border: 1px solid {{f.border}}; color: {{f.fg}}; font-size: 14px; font-weight: 500; white-space: nowrap; display: flex; align-items: center; gap: 6px">{{f.label}}<span style="font-size: 12px; color: {{f.countFg}}">{{f.count}}</span></span>
+</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{shown}}" as="job" hint-placeholder-count="4">
+<article style="background: #FFFFFF; border-radius: 20px; border: 1px solid #ECECEF; box-shadow: 0 1px 2px rgba(16, 16, 20, 0.04); padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span aria-hidden="true" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 13px; background: {{job.tint}}; color: {{job.ink}}; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700">{{job.initial}}</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-top: 2px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.3">{{job.title}}</h2>
+<span style="font-size: 14px; color: #6B6B73">{{job.company}} · {{job.place}}</span>
+</div>
+<button type="button" aria-label="Save {{job.title}} at {{job.company}}" aria-pressed="{{job.savedPressed}}" onClick="{{job.toggle}}" style="width: 44px; height: 44px; flex-shrink: 0; padding: 0; border: none; border-radius: 50%; background: {{job.saveBg}}; color: {{job.saveInk}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{job.saveFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M18 21l-6-4-6 4V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"></path></svg></button>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding-top: 4px; border-top: 1px solid #EFEFF1">
+<span style="font-size: 13px; color: #6B6B73">{{job.age}}</span>
+<sc-if value="{{job.merged}}" hint-placeholder-val="{{ false }}">
+<span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #F3EEFF; color: #6D28D9; font-size: 12px; font-weight: 600; display: flex; align-items: center">In 2 alerts</span>
+</sc-if>
+<button type="button" style="margin-left: auto; min-height: 44px; padding: 0 2px 0 10px; border: none; background: transparent; color: #1D4ED8; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px">View job<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></button>
+</div>
+</article>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 24px 0 0; text-align: center; font-size: 15px; color: #6B6B73">No jobs match that yet.</p>
+</sc-if>
+</div>
+
+</main>
+
+<nav aria-label="Sections" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 8px 22px; background: #FFFFFF; border-top: 1px solid #E7E7EA">
+<a href="Main.dc.html" style="position: relative; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #71717A; font-size: 11px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Today</span></a>
+<a href="Interviews.dc.html" style="position: relative; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #71717A; font-size: 11px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"></path></svg><span>Interviews</span><span style="position: absolute; top: 2px; left: calc(50% + 5px); min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #15803D; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a>
+<a href="Rejections.dc.html" style="position: relative; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #71717A; font-size: 11px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"></path></svg><span>Rejections</span></a>
+<a href="Linkedin.dc.html" aria-current="page" style="position: relative; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #0B0B0F; font-size: 11px; font-weight: 600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path></svg><span>Jobs</span></a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const filter = st.filter || 'all';
+const q = st.q || '';
+const saved = st.saved || { k2: true };
+const jobs = [
+{ id: 'k1', title: 'Frontend Engineer', company: 'Kitewire', place: 'Remote', age: '2h ago', alert: 'fe', merged: true },
+{ id: 'k2', title: 'Senior React Developer', company: 'Beacon Ledger', place: 'Hybrid', age: '3h ago', alert: 'react', merged: false },
+{ id: 'k3', title: 'Full Stack Engineer', company: 'Ridgeway', place: 'Hybrid', age: '5h ago', alert: 'fs', merged: false },
+{ id: 'k4', title: 'Frontend Developer', company: 'Nimbus Row', place: 'Remote', age: '8h ago', alert: 'fe', merged: false },
+{ id: 'k5', title: 'Product Engineer', company: 'Hollow Pine', place: 'Hybrid', age: '1d ago', alert: 'fs', merged: true },
+{ id: 'k6', title: 'React Native Engineer', company: 'Cobalt Bay', place: 'On-site', age: '1d ago', alert: 'react', merged: false },
+{ id: 'k7', title: 'UI Engineer', company: 'Saltmarsh', place: 'Remote', age: '1d ago', alert: 'fe', merged: false },
+{ id: 'k8', title: 'Software Engineer, Web', company: 'Arclight', place: 'Hybrid', age: '2d ago', alert: 'fs', merged: false }
+];
+const tints = [['#EAF0FE', '#1D4ED8'], ['#FFF4E5', '#B45309'], ['#E8F7EE', '#166534'], ['#F3EEFF', '#6D28D9'], ['#FDECEF', '#BE123C'], ['#F0F0F2', '#3F3F46']];
+const inFilter = (j, key) => key === 'all' || (key === 'saved' ? !!saved[j.id] : j.alert === key);
+const needle = q.trim().toLowerCase();
+const matches = (j) => !needle || (j.title + ' ' + j.company).toLowerCase().indexOf(needle) !== -1;
+const filters = [
+{ key: 'all', label: 'All' },
+{ key: 'fe', label: 'Frontend · Remote' },
+{ key: 'fs', label: 'Full stack · Hybrid' },
+{ key: 'react', label: 'React' },
+{ key: 'saved', label: 'Saved' }
+].map((f) => {
+const on = f.key === filter;
+return {
+...f,
+count: jobs.filter((j) => inFilter(j, f.key)).length,
+pressed: on ? 'true' : 'false',
+bg: on ? '#0B0B0F' : '#FFFFFF',
+border: on ? '#0B0B0F' : '#E7E7EA',
+fg: on ? '#FFFFFF' : '#0B0B0F',
+countFg: on ? '#A1A1AA' : '#6B6B73',
+pick: () => this.setState({ filter: f.key })
+};
+});
+const shown = jobs
+.map((j, n) => ({ ...j, tint: tints[n % tints.length][0], ink: tints[n % tints.length][1] }))
+.filter((j) => inFilter(j, filter) && matches(j))
+.map((j) => {
+const isSaved = !!saved[j.id];
+return {
+...j,
+initial: j.company.charAt(0),
+savedPressed: isSaved ? 'true' : 'false',
+saveBg: isSaved ? '#0B0B0F' : '#F0F0F2',
+saveInk: isSaved ? '#FFFFFF' : '#0B0B0F',
+saveFill: isSaved ? '#FFFFFF' : 'none',
+toggle: () => this.setState({ saved: { ...saved, [j.id]: !isSaved } })
+};
+});
+return {
+q: q,
+onQuery: (e) => this.setState({ q: e && e.target ? e.target.value : '' }),
+filters: filters,
+shown: shown,
+empty: shown.length === 0
+};
+}
+}
+</script>
+</body>
+</html>

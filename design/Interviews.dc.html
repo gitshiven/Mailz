@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mailz interviews</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0B0B0F}a:hover{color:#0B0B0F}
+button{cursor:pointer;font-family:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F6F7; color: #0B0B0F; font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<main style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 18px">
+
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 28px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.9px; line-height: 1.1">Interviews</h1>
+<p style="margin: 0; font-size: 15px; color: #6B6B73">7 conversations · 2 need you</p>
+</div>
+<button type="button" aria-label="Calendar view" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E7E7EA; background: #FFFFFF; color: #0B0B0F; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg></button>
+</header>
+
+<div role="group" aria-label="Filter by status" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 14px; background: #EBEBEE">
+<sc-for list="{{segments}}" as="s" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="min-height: 44px; border: none; border-radius: 11px; background: {{s.bg}}; box-shadow: {{s.shadow}}; color: #0B0B0F; font-size: 14px; font-weight: {{s.weight}}; display: flex; align-items: center; justify-content: center; gap: 5px">{{s.label}}<span style="font-size: 12px; font-weight: 500; color: #6B6B73">{{s.count}}</span></button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{shown}}" as="item" hint-placeholder-count="3">
+<article style="background: #FFFFFF; border-radius: 22px; border: 1px solid #ECECEF; box-shadow: 0 1px 2px rgba(16, 16, 20, 0.04), 0 8px 24px rgba(16, 16, 20, 0.04); padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 13px; background: {{item.tint}}; color: {{item.ink}}; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700">{{item.initial}}</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; align-items: center; gap: 6px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.2px">{{item.company}}</h2>
+<sc-if value="{{item.isNew}}" hint-placeholder-val="{{ true }}">
+<span style="height: 18px; padding: 0 6px; border-radius: 999px; background: #EAF0FE; color: #1D4ED8; font-size: 11px; font-weight: 700; display: flex; align-items: center">New</span>
+</sc-if>
+</div>
+<span style="font-size: 14px; color: #6B6B73; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{item.stage}} · {{item.role}}</span>
+</div>
+<span style="flex-shrink: 0; height: 24px; padding: 0 9px; border-radius: 999px; background: {{item.pillBg}}; color: {{item.pillInk}}; font-size: 12px; font-weight: 600; display: flex; align-items: center">{{item.badge}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #F6F6F7">
+<span aria-hidden="true" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #FFFFFF; color: #0B0B0F; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 14px; font-weight: 600">{{item.when}}</span>
+<span style="font-size: 13px; color: #6B6B73">{{item.whenSub}}</span>
+</div>
+<span style="flex-shrink: 0; height: 24px; padding: 0 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E7E7EA; font-size: 12px; font-weight: 600; display: flex; align-items: center">{{item.rel}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 7px; font-size: 13px; color: #6B6B73">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>
+<span>{{item.detail}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" style="min-height: 44px; border: none; border-radius: 999px; background: #0B0B0F; color: #FFFFFF; font-size: 14px; font-weight: 600">{{item.primary}}</button>
+<button type="button" style="min-height: 44px; border: none; border-radius: 999px; background: #F0F0F2; color: #0B0B0F; font-size: 14px; font-weight: 600">{{item.secondary}}</button>
+</div>
+</article>
+</sc-for>
+</div>
+
+</main>
+
+<nav aria-label="Sections" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 8px 22px; background: #FFFFFF; border-top: 1px solid #E7E7EA">
+<a href="Main.dc.html" style="position: relative; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #71717A; font-size: 11px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Today</span></a>
+<a href="Interviews.dc.html" aria-current="page" style="position: relative; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #0B0B0F; font-size: 11px; font-weight: 600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"></path></svg><span>Interviews</span><span style="position: absolute; top: 2px; left: calc(50% + 5px); min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #15803D; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a>
+<a href="Rejections.dc.html" style="position: relative; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #71717A; font-size: 11px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"></path></svg><span>Rejections</span></a>
+<a href="Linkedin.dc.html" style="position: relative; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #71717A; font-size: 11px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path></svg><span>Jobs</span></a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const filter = (this.state && this.state.filter) || 'all';
+const items = [
+{ company: 'Kestrel AI', role: 'Software Engineer', stage: 'Recruiter screen', status: 'todo', when: 'Reply by Mon, 7 Dec', whenSub: '30 min · phone or video', rel: 'Tomorrow', detail: 'They asked for three time slots this week', isNew: true, primary: 'Send my slots', secondary: 'Open mail' },
+{ company: 'Northwind Labs', role: 'Frontend Engineer', stage: 'Technical interview', status: 'booked', when: 'Tue, 8 Dec · 2:30 PM', whenSub: '60 min · video call', rel: 'In 2 days', detail: 'Video link and agenda found in the invite', isNew: true, primary: 'Add to calendar', secondary: 'Join link' },
+{ company: 'Halcyon Health', role: 'Full Stack Engineer', stage: 'Hiring manager', status: 'booked', when: 'Thu, 10 Dec · 11:00 AM', whenSub: '30 min · phone call', rel: 'In 4 days', detail: 'They will call the number on your application', isNew: false, primary: 'Add to calendar', secondary: 'Open mail' },
+{ company: 'Quanta Grid', role: 'SDE II', stage: 'Recruiter screen', status: 'booked', when: 'Fri, 11 Dec · 4:00 PM', whenSub: '30 min · video call', rel: 'In 5 days', detail: 'Meeting link found in the invite', isNew: false, primary: 'Add to calendar', secondary: 'Join link' },
+{ company: 'Orbital Pay', role: 'Product Engineer', stage: 'Take-home task', status: 'todo', when: 'Due Mon, 14 Dec · 11:59 PM', whenSub: 'Submit through the link', rel: 'In 8 days', detail: 'Build a small dashboard', isNew: false, primary: 'Set reminder', secondary: 'Open brief' },
+{ company: 'Brightloop', role: 'Frontend Developer', stage: 'Phone screen', status: 'done', when: 'Held Wed, 2 Dec', whenSub: 'No reply yet', rel: '4 days ago', detail: 'A follow-up draft is ready', isNew: false, primary: 'Send follow-up', secondary: 'Open thread' },
+{ company: 'Fernway', role: 'UI Engineer', stage: 'Panel interview', status: 'done', when: 'Held Fri, 27 Nov', whenSub: 'No reply yet', rel: '9 days ago', detail: 'A polite follow-up is due', isNew: false, primary: 'Send follow-up', secondary: 'Open thread' }
+];
+const look = {
+todo: { label: 'To do', bg: '#FFF4E5', ink: '#B45309' },
+booked: { label: 'Booked', bg: '#E8F7EE', ink: '#166534' },
+done: { label: 'Done', bg: '#F0F0F2', ink: '#3F3F46' }
+};
+const tints = [['#EAF0FE', '#1D4ED8'], ['#F3EEFF', '#6D28D9'], ['#FDECEF', '#BE123C'], ['#E8F7EE', '#166534'], ['#FFF4E5', '#B45309'], ['#F0F0F2', '#3F3F46']];
+const segments = [
+{ key: 'all', label: 'All' },
+{ key: 'todo', label: 'To do' },
+{ key: 'booked', label: 'Booked' },
+{ key: 'done', label: 'Done' }
+].map((s) => {
+const on = s.key === filter;
+const count = s.key === 'all' ? items.length : items.filter((i) => i.status === s.key).length;
+return {
+...s,
+count: count,
+pressed: on ? 'true' : 'false',
+bg: on ? '#FFFFFF' : 'transparent',
+shadow: on ? '0 1px 3px rgba(16, 16, 20, 0.12)' : 'none',
+weight: on ? '600' : '500',
+pick: () => this.setState({ filter: s.key })
+};
+});
+const shown = items
+.map((i, n) => ({ ...i, tint: tints[n % tints.length][0], ink: tints[n % tints.length][1] }))
+.filter((i) => filter === 'all' || i.status === filter)
+.map((i) => ({ ...i, initial: i.company.charAt(0), badge: look[i.status].label, pillBg: look[i.status].bg, pillInk: look[i.status].ink }));
+return { segments: segments, shown: shown };
+}
+}
+</script>
+</body>
+</html>
