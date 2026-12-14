@@ -1,0 +1,28 @@
+name = "mailz"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+# Keep variables and secrets added in the Cloudflare dashboard when deploying.
+keep_vars = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Created automatically on first deploy.
+[[d1_databases]]
+binding = "DB"
+database_name = "mailz"
+
+# Check Gmail every minute.
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+# The Claude model that sorts your mail. "claude-haiku-5-5" costs far less; see README.
+CLAUDE_MODEL = "claude-opus-5-5"
+# Your time zone, used to tell Claude what day an email arrived.
+TZ = "Europe/Dublin"
+
+[observability]
+enabled = true
